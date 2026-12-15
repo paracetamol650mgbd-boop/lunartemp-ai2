@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050914"><title>SPACE SELFIE — Your home, from orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars"></div><header class="topbar"><a class="brand" href="#"><span class="brand-icon">◉</span> SPACE<span>SELFIE</span></a><div class="live"><i></i> LIVE ORBIT DATA</div></header>
+<main>
+<section class="hero"><div class="eyebrow">A DIFFERENT WAY TO SEE HOME</div><h1>Somewhere up there,<br><em>your home is in view.</em></h1><p>Pin your place on Earth. Meet the International Space Station. Create a cinematic, data-inspired view of your world from orbit.</p>
+<div class="hero-tags"><span>01 / REAL SATELLITE MAP</span><span>02 / LIVE ISS POSITION</span><span>03 / YOUR SPACE CARD</span></div></section>
+<section class="workspace">
+<div class="panel search-panel"><div class="panel-head"><div><small>MISSION CONTROL / 01</small><h2>Choose your place</h2></div><span class="step">01</span></div>
+<div class="search-row"><input id="placeInput" placeholder="Enter your city, address or landmark…" autocomplete="off"><button id="searchBtn">LOCATE ↗</button></div>
+<div class="quick-row"><button class="ghost" id="locateBtn">◎ Use my location</button><span id="locationStatus">Search a place to begin</span></div>
+<div id="map"></div><div class="map-foot"><span><i class="dot cyan"></i> YOUR LOCATION</span><span><i class="dot gold"></i> ISS POSITION</span><span>ESRI WORLD IMAGERY</span></div>
+</div>
+<div class="panel orbit-panel"><div class="panel-head"><div><small>ORBITAL TELEMETRY / 02</small><h2>Where is the ISS?</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+<div class="orbit-visual"><div class="earth-glow"></div><div class="earth"></div><div class="orbit-ring"></div><div class="iss-icon">✦</div><div class="orbit-label">LOW EARTH ORBIT</div></div>
+<div class="telemetry"><div><small>LATITUDE</small><strong id="issLat">—</strong></div><div><small>LONGITUDE</small><strong id="issLon">—</strong></div><div><small>ALTITUDE</small><strong>~400 <small>KM</small></strong></div><div><small>GROUND DISTANCE</small><strong id="distance">—</strong></div></div>
+<div class="orbit-note" id="issStatus">Connecting to live ISS position feed…</div>
+</div>
+</section>
+<section class="create-section"><div class="create-copy"><div class="eyebrow">YOUR VIEW FROM ABOVE / 03</div><h2>Home looks different<br><em>from 400 kilometres up.</em></h2><p>Create a shareable space-inspired portrait using real satellite map imagery and current orbital telemetry. This is a visual simulation—not a photograph taken by an astronaut.</p><button id="generateBtn" class="primary" disabled>✦ GENERATE MY SPACE SELFIE</button><div id="generateStatus" class="status">Choose a location to unlock your space selfie.</div></div>
+<div class="preview-card" id="previewCard"><div class="preview-top"><span>EARTH / PERSONAL EDITION</span><span>ISS • LEO</span></div><div class="preview-art"><div class="preview-earth"></div><div class="preview-scan"></div><div class="preview-coords">28°36' N · 77°12' E</div></div><div class="preview-bottom"><small>YOUR HOME, SEEN FROM SPACE</small><strong>Somewhere on Earth.</strong><span>YOUR SPACE SELFIE WILL APPEAR HERE</span></div></div>
+</section>
+<section id="resultSection" class="result-section hidden"><div class="result-head"><div><div class="eyebrow">MISSION COMPLETE / 04</div><h2>Your world, from above.</h2></div><button id="downloadBtn" class="primary">↓ DOWNLOAD SPACE CARD</button></div><div class="result-wrap"><img id="resultImage" alt="Generated space selfie card"><div class="result-meta" id="resultMeta"></div></div></section>
+<section class="science"><div><small>THE SCIENCE BEHIND THE MAGIC</small><h2>Real Earth. Real orbit.<br><em>Illustrative perspective.</em></h2></div><p>Satellite imagery comes from Esri World Imagery. ISS coordinates are retrieved from a live orbital data service. The card is a designed composite; it does not reproduce the exact view from an ISS window, calculate cloud cover, or guarantee that your location is visible from the station.</p></section>
+</main><footer><span>SPACE SELFIE</span><span>MADE FOR EARTHLINGS · DATA-INSPIRED, NOT A REAL ISS PHOTO</span></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="app.js"></script>
+</body></html>
