@@ -7,3 +7,58 @@ document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{$(
 function render(){ $('count').textContent=observations.length+' rows';$('rows').innerHTML=observations.length?observations.slice(-30).reverse().map(o=>'<tr><td>'+Number(o.lat).toFixed(2)+'</td><td>'+Number(o.lon).toFixed(2)+'</td><td>'+Number(o.temp_c).toFixed(2)+'</td><td>'+String(o.source||o.date||'Imported').replace(/[<>]/g,'')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">No observations imported yet.</td></tr>';localStorage.setItem('lunartemp-observations',JSON.stringify(observations))}
 $('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const lines=(await f.text()).trim().split(/\r?\n/);if(lines.length<2){alert('CSV needs a header and at least one row.');return}const headers=lines.shift().split(',').map(s=>s.trim().toLowerCase());const idx=k=>headers.indexOf(k);const latI=idx('lat'),lonI=idx('lon'),tempI=idx('temp_c');if([latI,lonI,tempI].some(i=>i<0)){alert('Required CSV headers: lat, lon, temp_c. Optional: date, source.');return}let added=0;for(const line of lines){const c=line.split(',');const lat=Number(c[latI]),lon=Number(c[lonI]),temp=Number(c[tempI]);if(Number.isFinite(lat)&&lat>=-90&&lat<=90&&Number.isFinite(lon)&&lon>=-180&&lon<=180&&Number.isFinite(temp)){observations.push({lat,lon,temp_c:temp,date:c[idx('date')]||'',source:c[idx('source')]||f.name});added++}}render();alert('Imported '+added+' valid observation rows.');e.target.value=''});
 $('export').addEventListener('click',()=>{const csv='lat,lon,temp_c,date,source\n'+observations.map(o=>[o.lat,o.lon,o.temp_c,o.date||'',o.source||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='lunartemp-observations.csv';a.click();URL.revokeObjectURL(a.href)});$('clear').addEventListener('click',()=>{if(confirm('Delete all locally stored observations?')){observations=[];render()}});render();predict();
+
+// NASA Image and Video Library: live, paginated lunar media search.
+(()=>{
+ const api='https://images-api.nasa.gov/search';
+ const $id=id=>document.getElementById(id);
+ const grid=$id('imageGrid'); if(!grid)return;
+ let page=1,total=0,query='moon',busy=false;
+ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function setStatus(s){$id('imageStatus').textContent=s}
+ function render(items){
+   grid.replaceChildren();
+   for(const item of items){
+     const d=(item.data&&item.data[0])||{};
+     const preview=(item.links||[]).find(x=>x.rel==='preview')?.href||(item.links||[])[0]?.href;
+     if(!preview)continue;
+     const title=d.title||'Untitled NASA image';
+     const id=d.nasa_id||'';
+     const date=(d.date_created||'').slice(0,10);
+     const center=d.center||'NASA';
+     const desc=d.description||d.description_508||'No description supplied in this record.';
+     const card=document.createElement('article');card.className='nasa-image-card';
+     const img=document.createElement('img');img.src=preview;img.alt=title;img.loading='lazy';img.decoding='async';
+     img.onerror=()=>{img.style.display='none'};
+     const info=document.createElement('div');info.className='nasa-image-info';
+     const h=document.createElement('h3');h.textContent=title;
+     const meta=document.createElement('div');meta.className='nasa-image-meta';meta.textContent=[center,date,id].filter(Boolean).join(' · ');
+     const p=document.createElement('p');p.className='nasa-image-desc';p.textContent=desc;
+     const actions=document.createElement('div');actions.className='nasa-image-actions';
+     const detail=document.createElement('a');detail.href='https://images.nasa.gov/details/'+encodeURIComponent(id);detail.target='_blank';detail.rel='noopener noreferrer';detail.textContent='NASA DETAILS ↗';
+     const original=document.createElement('a');original.href=item.href||detail.href;original.target='_blank';original.rel='noopener noreferrer';original.textContent='ASSET FILES ↗';
+     actions.append(detail,original);info.append(h,meta,p,actions);card.append(img,info);grid.append(card);
+   }
+   $id('imageShown').textContent=String(grid.children.length);
+ }
+ async function load(){
+   if(busy)return;busy=true;setStatus('Querying NASA archive…');$id('imageSearch').disabled=true;
+   try{
+     const url=new URL(api);url.searchParams.set('q',query);url.searchParams.set('media_type','image');url.searchParams.set('page',String(page));url.searchParams.set('page_size','100');
+     const res=await fetch(url.toString());if(!res.ok)throw new Error('NASA archive returned HTTP '+res.status);
+     const data=await res.json();const c=data.collection||{};const items=c.items||[];
+     total=Number(c.metadata?.total_hits||0);$id('imageTotal').textContent=total.toLocaleString();
+     render(items);$id('imagePage').textContent='PAGE '+page;
+     $id('imagePrev').disabled=page<=1;$id('imageNext').disabled=items.length===0||page*100>=total;
+     setStatus(total?('Showing page '+page+' of live NASA results for “'+query+'”. '+total.toLocaleString()+' matching image records reported by the archive.'):'No image records found. Try a broader search.');
+   }catch(e){setStatus('Could not reach the NASA image archive right now. Please retry. ('+e.message+')');grid.replaceChildren();$id('imageTotal').textContent='—';$id('imageShown').textContent='0'}
+   finally{busy=false;$id('imageSearch').disabled=false}
+ }
+ function search(q){query=q.trim()||'moon';page=1;$id('imageQuery').value=query;document.querySelectorAll('.image-topics .chip').forEach(b=>b.classList.toggle('active',b.dataset.query===query));load()}
+ $id('imageSearch').addEventListener('click',()=>search($id('imageQuery').value));
+ $id('imageQuery').addEventListener('keydown',e=>{if(e.key==='Enter')search($id('imageQuery').value)});
+ document.querySelectorAll('.image-topics .chip').forEach(b=>b.addEventListener('click',()=>search(b.dataset.query)));
+ $id('imagePrev').addEventListener('click',()=>{if(page>1){page--;load()}});
+ $id('imageNext').addEventListener('click',()=>{if(page*100<total){page++;load()}});
+ load();
+})();
