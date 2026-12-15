@@ -11,3 +11,5 @@ Static scientific-history and scholarly-discovery explorer.
 This is a curated starter archive, not a complete catalogue of all scientists/discoveries across five millennia. Dates and attributions can be disputed. Publications are not automatically confirmed discoveries. API availability, CORS and rate limits apply.
 
 Static entry point: index.html.
+
+Explore rendering fix: initialise the shared DOM selector helper before archive rendering. Vercel project root is configured for `chronos-atlas`.
