@@ -31,7 +31,24 @@
 <a class="thermal-image" href="https://science.nasa.gov/wp-content/uploads/2024/01/lrolitho7temperaturevariation27may2014-e1709587430702.png?w=1024" target="_blank" rel="noreferrer"><img src="https://science.nasa.gov/wp-content/uploads/2024/01/lrolitho7temperaturevariation27may2014-e1709587430702.png?w=1024" alt="NASA Diviner maximum and minimum temperature maps of the lunar north pole" loading="lazy"></a>
 </div>
 </section>
-<section class="learn-section">
+
+<section class="image-explorer" id="image-explorer">
+  <div class="section-intro"><div class="eyebrow">NASA OPEN MEDIA CATALOGUE</div><h2>100K-scale lunar image exploration</h2><p>Search NASA's live image archive for lunar landscapes, Apollo surface photography, LRO terrain, polar craters and more. Browse results in pages; full-resolution originals open from NASA's asset archive when available.</p></div>
+  <div class="catalogue-top">
+    <div class="catalogue-stat"><strong id="imageTotal">—</strong><span>matching archive records</span></div>
+    <div class="catalogue-stat"><strong id="imageShown">0</strong><span>loaded on this page</span></div>
+    <div class="catalogue-stat"><strong>NASA</strong><span>live public archive</span></div>
+  </div>
+  <div class="image-searchbar"><input id="imageQuery" type="search" value="moon" placeholder="Search Moon, Apollo, LRO, crater, south pole…"><button id="imageSearch" class="primary">SEARCH ARCHIVE ↗</button></div>
+  <div class="image-topics">
+    <button class="chip active" data-query="moon">All Moon</button><button class="chip" data-query="lunar surface">Lunar surface</button><button class="chip" data-query="Lunar Reconnaissance Orbiter">LRO</button><button class="chip" data-query="Apollo lunar surface">Apollo</button><button class="chip" data-query="lunar south pole">South pole</button><button class="chip" data-query="lunar crater">Craters</button><button class="chip" data-query="lunar eclipse">Eclipses</button>
+  </div>
+  <div class="catalogue-status" id="imageStatus" role="status">Connecting to NASA Image and Video Library…</div>
+  <div class="image-grid" id="imageGrid"></div>
+  <div class="catalogue-pagination"><button id="imagePrev" class="secondary" disabled>← PREVIOUS</button><span id="imagePage">PAGE 1</span><button id="imageNext" class="secondary" disabled>NEXT →</button></div>
+  <p class="catalogue-foot">Catalogue count is the live result count returned by NASA for the active search—not a count of files stored on this website. Search terms can overlap, and the archive includes historical mission photography as well as orbital imagery. Image availability, resolution and reuse credits vary by asset. API: images.nasa.gov.</p>
+</section>
+\n<section class="learn-section">
 <div class="section-intro"><div class="eyebrow">LUNAR THERMAL FIELD GUIDE</div><h2>Why the Moon gets so extreme</h2><p>Use these concepts to interpret a temperature reading and understand why two nearby points can behave differently.</p></div>
 <div class="learn-grid">
 <article class="learn-card"><span class="learn-index">01 / DAY–NIGHT</span><h3>A very long day</h3><p>A solar day on the Moon lasts about 29.5 Earth days: roughly two weeks of daylight followed by roughly two weeks of darkness at many low-latitude sites. The surface has a long time to heat and cool.</p></article>
