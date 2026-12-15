@@ -18,7 +18,7 @@ function initMap(){
 }
 function setLocation(lat,lon,label){
  selected={lat,lon,label};if(homeMarker)map.removeLayer(homeMarker);
- homeMarker=L.marker([lat,lon],{icon:homeIcon}).addTo(map).bindPopup(safe(label));
+ homeMarker=L.marker([lat,lon],{icon:window.homeIcon}).addTo(map).bindPopup(safe(label));
  map.setView([lat,lon],Math.max(map.getZoom(),10));
  $('locationStatus').textContent=label+' · '+fmt(lat)+', '+fmt(lon);
  $('generateBtn').disabled=false;$('generateStatus').textContent='Coordinates locked. Your card is ready to compose.';
@@ -38,7 +38,7 @@ async function fetchISS(){
   $('issLat').textContent=fmt(iss.latitude)+'°';$('issLon').textContent=fmt(iss.longitude)+'°';
   $('issAlt').textContent=Math.round(iss.altitude)+' km';$('issVel').textContent=Math.round(iss.velocity)+' km/h';
   $('issUpdated').textContent=new Date((iss.timestamp||Date.now()/1000)*1000).toLocaleTimeString();
-  if(issMarker)map.removeLayer(issMarker);issMarker=L.marker([iss.latitude,iss.longitude],{icon:issIcon}).addTo(map).bindPopup('ISS live reported position');
+  if(issMarker)map.removeLayer(issMarker);issMarker=L.marker([iss.latitude,iss.longitude],{icon:window.issIcon}).addTo(map).bindPopup('ISS live reported position');
   $('issStatus').textContent='Telemetry received from Where The ISS At. Refreshes every 10 seconds.';
   setStatus('LIVE ORBIT FEED CONNECTED');updateDistance();drawOrbitPreview();
  }catch(e){$('issStatus').textContent='ISS feed unavailable. Other map features remain available.';setStatus('ORBIT FEED UNAVAILABLE');}
